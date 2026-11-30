@@ -13,9 +13,10 @@ jobs:
       - name: 캘린더 → schedule/data.json
         env:
           ICS_URL: ${{ secrets.ICS_URL }}
+          SCHEDULE_PASS: ${{ secrets.SCHEDULE_PASS }}
         run: |
           if [ -z "$ICS_URL" ]; then echo "ICS_URL 비밀값이 아직 없어요"; exit 0; fi
-          pip install -q icalendar recurring_ical_events
+          pip install -q icalendar recurring_ical_events cryptography
           python scripts/schedule_build.py
       - name: 바뀌었으면 커밋
         run: |

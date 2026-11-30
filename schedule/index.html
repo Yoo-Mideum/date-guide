@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#FDF8F3;--ink:#3A2E2A;--muted:#8B7466;--line:#EEE0D4;--card:#FFFFFF;--pink:#E0618C;--soft:#FBEFF3;
-  --k-class:#E0618C;--k-coach:#7A5BD6;--k-meet:#2F7FC1;--k-talk:#D08A1E;--k-free:#3E9B6B;--k-rest:#B9A99C;--k-hold:#C9A0B0;--k-etc:#8B7466;--k-work:#5B8A8F}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--soft:#3A2A2E}}
+  --k-date:#E0618C;--k-class:#2563B0;--k-coach:#3F51B5;--k-meet:#0E8FA8;--k-talk:#5C7FA3;--k-work:#2C6E85;--k-free:#3E9B6B;--k-rest:#B9A99C;--k-hold:#C9B8AE;--k-etc:#8B7466;--work-bg:#EEF4FB;--date-bg:#FDEBF1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--soft:#3A2A2E;--k-date:#F08CAD;--k-class:#7FB0E8;--k-coach:#9AA6F0;--k-meet:#5CC3D6;--k-talk:#9DB6D1;--k-work:#7BB3C6;--work-bg:#1F2A36;--date-bg:#3A2430}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.6}
 header{background:linear-gradient(160deg,#B04E6E,#E0618C 55%,#F2A7B9);color:#fff;padding:30px 20px 22px;text-align:center}
@@ -39,6 +39,14 @@ header .sub{font-size:13px;opacity:.95}
 .ev .nm{display:flex;align-items:center;gap:8px;font-size:14.5px}
 .ev .nm i{width:9px;height:9px;border-radius:999px;flex:none;background:var(--c)}
 .ev.free .nm,.ev.rest .nm,.ev.hold .nm{color:var(--muted)}
+.ev.w{background:var(--work-bg);border-radius:10px;margin:2px -8px;padding:7px 8px;border-top:0}
+.ev.date{background:var(--date-bg);border-radius:10px;margin:2px -8px;padding:7px 8px;border-top:0;font-weight:700}
+.ev .who{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.lock{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:11px 13px;margin-top:12px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lock input{flex:1;min-width:140px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.lock button{font:inherit;font-size:13px;padding:7px 12px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;cursor:pointer}
+.lock[hidden]{display:none}
+.lock .msg{width:100%;color:var(--muted);font-size:12px}
 .ev.now{background:var(--soft);border-radius:10px;margin:0 -8px;padding:7px 8px}
 .ev.now .nm::after{content:"지금";font-size:11px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:0 7px;margin-left:2px}
 .empty{color:var(--muted);font-size:13.5px;padding:4px 0}
@@ -53,7 +61,7 @@ header .sub{font-size:13px;opacity:.95}
 <header>
   <div class="kicker">LUKE'S SCHEDULE</div>
   <h1>오빠 일정 🗓️</h1>
-  <div class="sub">수강생 과외 · 컨설팅 · 미팅 — 언제 바쁜지 한눈에</div>
+  <div class="sub">💙 오빠 일 · 🩷 우리 데이트 — 한눈에</div>
 </header>
 <div class="wrap">
   <div class="bar">
@@ -63,6 +71,12 @@ header .sub{font-size:13px;opacity:.95}
     <div class="nav"><button type="button" id="prev" aria-label="이전">‹ 이전</button><button type="button" id="home">오늘로</button><button type="button" id="next" aria-label="다음">다음 ›</button></div>
   </div>
   <div class="range" id="range"></div>
+  <form class="lock" id="lock" hidden>
+    <span>🔒 수강생 이름 보기</span>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
+    <button type="submit">열기</button>
+    <span class="msg" id="lockmsg">오빠가 알려준 비밀번호를 넣으면 이름까지 보여요. 이 기기에서는 다음부터 자동으로 열려요.</span>
+  </form>
   <div id="list"></div>
   <div class="legend" id="legend"></div>
   <p class="note" id="upd"></p>
@@ -70,7 +84,8 @@ header .sub{font-size:13px;opacity:.95}
 </div>
 <script>
 (function(){
-  var K={class:"수강생 과외·컨설팅",coach:"코칭",meet:"미팅",talk:"상담",work:"강의 준비",free:"빈 시간",rest:"휴식",hold:"비워둔 시간",etc:"개인 일정"};
+  var K={date:"우리 데이트",class:"수강생 과외·컨설팅",coach:"코칭",meet:"미팅",talk:"상담",work:"강의 준비",free:"빈 시간",rest:"휴식",hold:"비워둔 시간",etc:"개인 일정"};
+  var WORK=/^(class|coach|meet|talk|work)$/, NAMES={};
   var W="일월화수목금토";
   function kst(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,16)}
   function d2s(d){return d.toISOString().slice(0,10)}
@@ -79,17 +94,19 @@ header .sub{font-size:13px;opacity:.95}
   function md(s){return (+s.slice(5,7))+"/"+(+s.slice(8,10))+" ("+W[wd(s)]+")"}
   var NOW=kst(), TODAY=NOW.slice(0,10), view="week", anchor=TODAY, EV=[];
   try{var v=localStorage.getItem("sched-view");if(v)view=v}catch(e){}
-  function evOn(day){return EV.filter(function(e){return e.s.slice(0,10)===day})}
+  function evOn(day){return EV.filter(function(e){return e.a?(e.s.slice(0,10)<=day&&day<e.e.slice(0,10)):e.s.slice(0,10)===day})}
   function row(e){
-    var el=document.createElement("div");el.className="ev "+e.k;el.style.setProperty("--c","var(--k-"+e.k+")");
+    var el=document.createElement("div");el.className="ev "+e.k+(WORK.test(e.k)?" w":"");el.style.setProperty("--c","var(--k-"+e.k+")");
     var end=e.e.slice(11,16)==="00:00"?"24:00":e.e.slice(11,16);
     if(!e.a&&e.s<=NOW&&NOW<e.e.replace("T00:00","T24:00"))el.classList.add("now");
     el.innerHTML='<span class="tm">'+(e.a?"하루 종일":e.s.slice(11,16)+"–"+end)+'</span><span class="nm"><i></i></span>';
-    el.querySelector(".nm").appendChild(document.createTextNode(e.t));return el}
+    var nm=el.querySelector(".nm"),box=document.createElement("span");box.appendChild(document.createTextNode(e.t));
+    if(e.i!=null&&NAMES[e.i]){var w=document.createElement("span");w.className="who";w.textContent=NAMES[e.i];box.appendChild(w)}
+    nm.appendChild(box);return el}
   function dayBox(day){
     var box=document.createElement("div");box.className="day"+(day===TODAY?" today":"");
-    var list=evOn(day), busy=list.filter(function(e){return !/free|rest|hold/.test(e.k)}).length;
-    box.innerHTML='<div class="dh"><b>'+md(day)+'</b>'+(day===TODAY?'<span class="tg">오늘</span>':'')+'<span class="cnt">'+(busy?"일정 "+busy+"개":"")+'</span></div>';
+    var list=evOn(day), busy=list.filter(function(e){return WORK.test(e.k)}).length, dt=list.some(function(e){return e.k==="date"});
+    box.innerHTML='<div class="dh"><b>'+md(day)+'</b>'+(day===TODAY?'<span class="tg">오늘</span>':'')+'<span class="cnt">'+(dt?"🩷 데이트 ":"")+(busy?"일 "+busy+"개":"")+'</span></div>';
     if(!list.length){var p=document.createElement("div");p.className="empty";p.textContent="잡힌 일정 없음";box.appendChild(p)}
     list.forEach(function(e){box.appendChild(row(e))});return box}
   function render(){
@@ -104,8 +121,24 @@ header .sub{font-size:13px;opacity:.95}
   document.getElementById("next").onclick=function(){anchor=add(anchor,view==="day"?1:7);render()};
   document.getElementById("home").onclick=function(){anchor=TODAY;render()};
   var lg=document.getElementById("legend");Object.keys(K).forEach(function(k){var s=document.createElement("span");s.style.setProperty("--c","var(--k-"+k+")");s.innerHTML="<i></i>";s.appendChild(document.createTextNode(K[k]));lg.appendChild(s)});
-  fetch("./data.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){EV=d.events;
-    document.getElementById("upd").textContent="마지막 반영 "+d.updated+" · 수강생 이름·연락처는 빼고 일정 종류만 보여줘요.";render()})
+  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  function unlock(enc,pw){var C=crypto.subtle;
+    return C.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]).then(function(k){
+      return C.deriveKey({name:"PBKDF2",salt:b64(enc.salt),iterations:enc.it,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])})
+    .then(function(key){return C.decrypt({name:"AES-GCM",iv:b64(enc.iv)},key,b64(enc.ct))})
+    .then(function(buf){NAMES=JSON.parse(new TextDecoder().decode(buf));render();document.getElementById("lock").hidden=true})}
+  Promise.all([fetch("./data.json?t="+Date.now()).then(function(r){return r.json()}),
+    fetch("./dates.json?t="+Date.now()).then(function(r){return r.json()}).catch(function(){return {events:[]}})])
+  .then(function(rs){var d=rs[0];
+    d.events.forEach(function(e,i){e.i=String(i)});
+    EV=d.events.concat(rs[1].events.map(function(e){e.k="date";return e})).sort(function(a,b){return a.s<b.s?-1:a.s>b.s?1:0});
+    document.getElementById("upd").textContent="마지막 반영 "+d.updated+" · 연락처는 보여주지 않아요.";render();
+    if(d.enc&&window.crypto&&crypto.subtle){var f=document.getElementById("lock"),saved=null;f.hidden=false;
+      try{saved=localStorage.getItem("sched-pw")}catch(e){}
+      if(saved)unlock(d.enc,saved).catch(function(){try{localStorage.removeItem("sched-pw")}catch(e){}});
+      f.onsubmit=function(ev){ev.preventDefault();var pw=document.getElementById("pw").value;
+        unlock(d.enc,pw).then(function(){try{localStorage.setItem("sched-pw",pw)}catch(e){}})
+        .catch(function(){document.getElementById("lockmsg").textContent="비밀번호가 달라요. 다시 확인해 주세요."})}}})
   .catch(function(){document.getElementById("list").innerHTML='<p class="empty">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
   render();
 })();
