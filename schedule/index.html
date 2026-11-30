@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="cache-control" content="no-cache">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오빠 일정 🗓️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FDF8F3;--ink:#3A2E2A;--muted:#8B7466;--line:#EEE0D4;--card:#FFFFFF;--pink:#E0618C;--soft:#FBEFF3;
+  --k-class:#E0618C;--k-coach:#7A5BD6;--k-meet:#2F7FC1;--k-talk:#D08A1E;--k-free:#3E9B6B;--k-rest:#B9A99C;--k-hold:#C9A0B0;--k-etc:#8B7466;--k-work:#5B8A8F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--soft:#3A2A2E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.6}
+header{background:linear-gradient(160deg,#B04E6E,#E0618C 55%,#F2A7B9);color:#fff;padding:30px 20px 22px;text-align:center}
+header .kicker{font-size:11px;letter-spacing:5px;opacity:.85}
+header h1{font-family:"Gowun Dodum",sans-serif;font-size:28px;margin:6px 0 2px}
+header .sub{font-size:13px;opacity:.95}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 54px}
+.bar{display:flex;align-items:center;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:6px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--pink);color:#fff;font-weight:700}
+.nav{margin-left:auto;display:flex;gap:6px}
+.nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
+.range{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:10px 0 0}
+.day{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-top:12px}
+.day.today{border-color:var(--pink);box-shadow:0 0 0 2px rgba(224,97,140,.15)}
+.dh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.dh b{font-family:"Gowun Dodum",sans-serif;font-size:17px}
+.dh .tg{font-size:11px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:1px 8px}
+.dh .cnt{margin-left:auto;font-size:12px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line);align-items:center}
+.ev:first-of-type{border-top:0}
+.ev .tm{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);white-space:nowrap}
+.ev .nm{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.ev .nm i{width:9px;height:9px;border-radius:999px;flex:none;background:var(--c)}
+.ev.free .nm,.ev.rest .nm,.ev.hold .nm{color:var(--muted)}
+.ev.now{background:var(--soft);border-radius:10px;margin:0 -8px;padding:7px 8px}
+.ev.now .nm::after{content:"지금";font-size:11px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:0 7px;margin-left:2px}
+.empty{color:var(--muted);font-size:13.5px;padding:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:14px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:999px;background:var(--c)}
+.note{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.7}
+.back{display:block;text-align:center;margin:24px 0 0;color:var(--pink);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">LUKE'S SCHEDULE</div>
+  <h1>오빠 일정 🗓️</h1>
+  <div class="sub">수강생 과외 · 컨설팅 · 미팅 — 언제 바쁜지 한눈에</div>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="보기">
+      <button type="button" data-v="day">오늘</button><button type="button" data-v="week">1주일</button>
+    </div>
+    <div class="nav"><button type="button" id="prev" aria-label="이전">‹ 이전</button><button type="button" id="home">오늘로</button><button type="button" id="next" aria-label="다음">다음 ›</button></div>
+  </div>
+  <div class="range" id="range"></div>
+  <div id="list"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" id="upd"></p>
+  <a class="back" href="../">← 데이트 앨범으로 돌아가기</a>
+</div>
+<script>
+(function(){
+  var K={class:"수강생 과외·컨설팅",coach:"코칭",meet:"미팅",talk:"상담",work:"강의 준비",free:"빈 시간",rest:"휴식",hold:"비워둔 시간",etc:"개인 일정"};
+  var W="일월화수목금토";
+  function kst(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,16)}
+  function d2s(d){return d.toISOString().slice(0,10)}
+  function add(s,n){var d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d2s(d)}
+  function wd(s){return new Date(s+"T00:00:00Z").getUTCDay()}
+  function md(s){return (+s.slice(5,7))+"/"+(+s.slice(8,10))+" ("+W[wd(s)]+")"}
+  var NOW=kst(), TODAY=NOW.slice(0,10), view="week", anchor=TODAY, EV=[];
+  try{var v=localStorage.getItem("sched-view");if(v)view=v}catch(e){}
+  function evOn(day){return EV.filter(function(e){return e.s.slice(0,10)===day})}
+  function row(e){
+    var el=document.createElement("div");el.className="ev "+e.k;el.style.setProperty("--c","var(--k-"+e.k+")");
+    var end=e.e.slice(11,16)==="00:00"?"24:00":e.e.slice(11,16);
+    if(!e.a&&e.s<=NOW&&NOW<e.e.replace("T00:00","T24:00"))el.classList.add("now");
+    el.innerHTML='<span class="tm">'+(e.a?"하루 종일":e.s.slice(11,16)+"–"+end)+'</span><span class="nm"><i></i></span>';
+    el.querySelector(".nm").appendChild(document.createTextNode(e.t));return el}
+  function dayBox(day){
+    var box=document.createElement("div");box.className="day"+(day===TODAY?" today":"");
+    var list=evOn(day), busy=list.filter(function(e){return !/free|rest|hold/.test(e.k)}).length;
+    box.innerHTML='<div class="dh"><b>'+md(day)+'</b>'+(day===TODAY?'<span class="tg">오늘</span>':'')+'<span class="cnt">'+(busy?"일정 "+busy+"개":"")+'</span></div>';
+    if(!list.length){var p=document.createElement("div");p.className="empty";p.textContent="잡힌 일정 없음";box.appendChild(p)}
+    list.forEach(function(e){box.appendChild(row(e))});return box}
+  function render(){
+    document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===view)});
+    var L=document.getElementById("list");L.innerHTML="";
+    if(view==="day"){document.getElementById("range").textContent=md(anchor);L.appendChild(dayBox(anchor))}
+    else{var mon=add(anchor,-((wd(anchor)+6)%7));document.getElementById("range").textContent=md(mon)+" ~ "+md(add(mon,6));
+      for(var i=0;i<7;i++)L.appendChild(dayBox(add(mon,i)))}
+  }
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){view=b.dataset.v;try{localStorage.setItem("sched-view",view)}catch(e){};render()}});
+  document.getElementById("prev").onclick=function(){anchor=add(anchor,view==="day"?-1:-7);render()};
+  document.getElementById("next").onclick=function(){anchor=add(anchor,view==="day"?1:7);render()};
+  document.getElementById("home").onclick=function(){anchor=TODAY;render()};
+  var lg=document.getElementById("legend");Object.keys(K).forEach(function(k){var s=document.createElement("span");s.style.setProperty("--c","var(--k-"+k+")");s.innerHTML="<i></i>";s.appendChild(document.createTextNode(K[k]));lg.appendChild(s)});
+  fetch("./data.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){EV=d.events;
+    document.getElementById("upd").textContent="마지막 반영 "+d.updated+" · 수강생 이름·연락처는 빼고 일정 종류만 보여줘요.";render()})
+  .catch(function(){document.getElementById("list").innerHTML='<p class="empty">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
+  render();
+})();
+</script>
+</body>
+</html>
