@@ -28,8 +28,12 @@ def label(t):
 def out(items):
     items = [x for x in items if x]
     items.sort(key=lambda x: x["s"])
+    path = os.path.join(os.path.dirname(__file__), "..", "schedule", "data.json")
+    try:
+        if json.load(open(path))["events"] == items: print("변경 없음"); return
+    except Exception: pass
     data = {"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "events": items}
-    json.dump(data, open(os.path.join(os.path.dirname(__file__), "..", "schedule", "data.json"), "w"), ensure_ascii=False, indent=0)
+    json.dump(data, open(path, "w"), ensure_ascii=False, indent=0)
     print(len(items), "events")
 
 def mk(title, s, e, allday=False):
