@@ -1,6 +1,6 @@
 {
-"updated": "2026-11-30 22:29",
-"sig": "5e531fc571006285",
+"updated": "2026-12-04 06:45",
+"sig": "58cb3ef2d5e38723",
 "events": [
 {
 "s": "2026-11-30T09:45",
@@ -21,12 +21,6 @@
 "t": "1:1 컨설팅 (수강생)"
 },
 {
-"s": "2026-11-30T23:30",
-"e": "2026-12-01T00:00",
-"k": "rest",
-"t": "휴식"
-},
-{
 "s": "2026-12-01T10:00",
 "e": "2026-12-01T11:30",
 "k": "meet",
@@ -40,21 +34,9 @@
 },
 {
 "s": "2026-12-01T12:00",
-"e": "2026-12-01T16:00",
+"e": "2026-12-01T14:30",
 "k": "meet",
 "t": "미팅"
-},
-{
-"s": "2026-12-01T16:00",
-"e": "2026-12-01T18:00",
-"k": "class",
-"t": "1:1 과외 (수강생)"
-},
-{
-"s": "2026-12-01T18:00",
-"e": "2026-12-01T18:30",
-"k": "rest",
-"t": "휴식"
 },
 {
 "s": "2026-12-01T18:30",
@@ -63,22 +45,16 @@
 "t": "1:1 컨설팅 (수강생)"
 },
 {
-"s": "2026-12-01T19:30",
-"e": "2026-12-01T20:00",
-"k": "rest",
-"t": "휴식"
+"s": "2026-12-01T20:00",
+"e": "2026-12-01T22:00",
+"k": "class",
+"t": "1:1 과외 (수강생)"
 },
 {
 "s": "2026-12-02T12:00",
 "e": "2026-12-02T14:00",
 "k": "class",
 "t": "1:1 과외 (수강생)"
-},
-{
-"s": "2026-12-02T14:00",
-"e": "2026-12-02T14:30",
-"k": "rest",
-"t": "휴식"
 },
 {
 "s": "2026-12-02T15:00",
@@ -117,12 +93,6 @@
 "t": "비워둔 시간"
 },
 {
-"s": "2026-12-04T12:00",
-"e": "2026-12-04T13:00",
-"k": "free",
-"t": "빈 시간 · 예약 가능"
-},
-{
 "s": "2026-12-04T13:00",
 "e": "2026-12-04T13:30",
 "k": "coach",
@@ -141,24 +111,6 @@
 "t": "휴식"
 },
 {
-"s": "2026-12-04T17:00",
-"e": "2026-12-04T18:30",
-"k": "free",
-"t": "빈 시간 · 예약 가능"
-},
-{
-"s": "2026-12-04T18:30",
-"e": "2026-12-04T20:30",
-"k": "class",
-"t": "1:1 과외 (수강생) · 방문"
-},
-{
-"s": "2026-12-04T20:30",
-"e": "2026-12-04T21:00",
-"k": "rest",
-"t": "휴식"
-},
-{
 "s": "2026-12-04T21:00",
 "e": "2026-12-04T23:00",
 "k": "class",
@@ -169,12 +121,6 @@
 "e": "2026-12-04T23:30",
 "k": "rest",
 "t": "휴식"
-},
-{
-"s": "2026-12-07T12:00",
-"e": "2026-12-07T15:00",
-"k": "free",
-"t": "빈 시간 · 예약 가능"
 },
 {
 "s": "2026-12-07T15:00",
@@ -207,13 +153,19 @@
 "t": "휴식"
 },
 {
-"s": "2026-12-07T21:30",
-"e": "2026-12-08T00:00",
-"k": "free",
-"t": "빈 시간 · 예약 가능"
+"s": "2026-12-08T12:00",
+"e": "2026-12-08T14:00",
+"k": "class",
+"t": "1:1 과외 (수강생)"
 },
 {
-"s": "2026-12-08T12:00",
+"s": "2026-12-08T14:00",
+"e": "2026-12-08T14:30",
+"k": "rest",
+"t": "휴식"
+},
+{
+"s": "2026-12-08T14:30",
 "e": "2026-12-08T16:30",
 "k": "free",
 "t": "빈 시간 · 예약 가능"
@@ -232,9 +184,15 @@
 },
 {
 "s": "2026-12-08T19:00",
-"e": "2026-12-09T00:00",
+"e": "2026-12-08T22:30",
 "k": "free",
 "t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-09T00:00",
+"e": "2026-12-09T02:00",
+"k": "class",
+"t": "1:1 과외 (수강생)"
 },
 {
 "s": "2026-12-09T12:00",
@@ -279,22 +237,10 @@
 "t": "일십백천 코칭"
 },
 {
-"s": "2026-12-09T19:00",
-"e": "2026-12-09T20:00",
-"k": "free",
-"t": "빈 시간 · 예약 가능"
-},
-{
 "s": "2026-12-09T20:00",
 "e": "2026-12-09T20:30",
 "k": "coach",
 "t": "일십백천 코칭"
-},
-{
-"s": "2026-12-09T21:00",
-"e": "2026-12-09T23:00",
-"k": "free",
-"t": "빈 시간 · 예약 가능"
 },
 {
 "s": "2026-12-09T23:00",
@@ -313,12 +259,126 @@
 "e": "2026-12-12T00:00",
 "k": "free",
 "t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-14T12:00",
+"e": "2026-12-15T00:00",
+"k": "free",
+"t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-15T12:00",
+"e": "2026-12-15T16:00",
+"k": "free",
+"t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-15T16:00",
+"e": "2026-12-15T18:00",
+"k": "class",
+"t": "1:1 과외 (수강생)"
+},
+{
+"s": "2026-12-15T18:00",
+"e": "2026-12-15T18:30",
+"k": "rest",
+"t": "휴식"
+},
+{
+"s": "2026-12-15T18:30",
+"e": "2026-12-16T00:00",
+"k": "free",
+"t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-16T12:00",
+"e": "2026-12-16T13:00",
+"k": "free",
+"t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-16T13:00",
+"e": "2026-12-16T14:00",
+"k": "meet",
+"t": "미팅"
+},
+{
+"s": "2026-12-16T14:00",
+"e": "2026-12-16T14:30",
+"k": "meet",
+"t": "ONECREW 미팅"
+},
+{
+"s": "2026-12-16T15:00",
+"e": "2026-12-16T17:00",
+"k": "meet",
+"t": "ONECREW 미팅"
+},
+{
+"s": "2026-12-16T15:00",
+"e": "2026-12-16T15:30",
+"k": "coach",
+"t": "컨설팅"
+},
+{
+"s": "2026-12-16T16:00",
+"e": "2026-12-16T16:30",
+"k": "coach",
+"t": "일십백천 코칭"
+},
+{
+"s": "2026-12-16T18:00",
+"e": "2026-12-16T18:30",
+"k": "coach",
+"t": "일십백천 코칭"
+},
+{
+"s": "2026-12-16T20:00",
+"e": "2026-12-16T20:30",
+"k": "coach",
+"t": "일십백천 코칭"
+},
+{
+"s": "2026-12-16T23:00",
+"e": "2026-12-16T23:30",
+"k": "coach",
+"t": "일십백천 코칭"
+},
+{
+"s": "2026-12-17T12:00",
+"e": "2026-12-17T23:30",
+"k": "hold",
+"t": "비워둔 시간"
+},
+{
+"s": "2026-12-18T12:00",
+"e": "2026-12-18T17:00",
+"k": "free",
+"t": "빈 시간 · 예약 가능"
+},
+{
+"s": "2026-12-18T17:00",
+"e": "2026-12-18T19:00",
+"k": "class",
+"t": "1:1 과외 (수강생) · 방문"
+},
+{
+"s": "2026-12-18T19:00",
+"e": "2026-12-18T19:30",
+"k": "rest",
+"t": "휴식"
+},
+{
+"s": "2026-12-18T19:30",
+"e": "2026-12-19T00:00",
+"k": "free",
+"t": "빈 시간 · 예약 가능"
 }
 ],
 "enc": {
-"salt": "F7j84lIj2QOhcBH6xdiiFA==",
-"iv": "R3b7lPGUgryrkpTe",
-"ct": "HbXVpXIwvLOM/6xicydDTnc1c58T7vDx8EfpUKPUcZZdMuXe9VkucEvOjV/IdusA9gLIudD9wO2FyklE8GDYUoQ0/LV6qO3D0DGJJceYNZzfCvFUIqwjTYIokMaIzUnEgDIQe9Zc/w+/pp+79IGU+V7XIhmuQ06OjV2UcLZ44m3uwRpvvOe4HuwouGyR4WIM39s4AUyWfFGDtfFUCLomfxS13mP5a15kll57Etxt97dX39PpzJVdqMlaOrMseKIarQLyNTK0syDXkRWEwjQUzQDLDepkZ9sizFlyu6UIBkID0dUIsOfxszBWoqGNaUGgrmie5jo9+UuMIGjBwteS8+NIm8bwHViEir6XZNrFuRMa0Q/YnyDmO4HC2MJ8mg+Oxd9B0VcsPYQ/+oHsjL96lH5l+KY+r0fk2CpJqDpM3kE3FrBtOJaAQnzXeUemlNBQl1roZbn+Qs/T7ahOEjvmNAsdhOjr16Vbv3nnndYZAGOEjj1TFsMYTERDr0ljUPmcpplQFHuBGRaECH7RKUJLFaBKrdGaRPSVN2N6CGsIW/i0fGNUyOJWSc/C3zjkkPCi2NcU3iMd1alnSULlvVMVCg30QJOFSw8jdX6GkyhsZ1AwCZ/0HV8RF7jcGDxHi2YV1+R9/L2AH5ABDCjEM6j50zZMk8I9vPNNX9UeLqnIO6ScKqEuPqBRmBL1mvvQcklikS/m0bdmXPjg/P98+0PfuDTwxPDiELdKee0HuvajPVR7yDEnErsUKBEqZPuje68uOwTpstWkHaWCmDVtr7nFBRW79GYo9XHt9F44lzVkJF1z6TB+lAPz8U1ILdC6AzwFiQWZ3CRoY44oj1Rou+nX+8T+gtEsLsKVdZjjIF5cm2Vv6SCThI07NqYsz3BkOaflkJ9UJ+kOhXAumhYOUbb86Go9fD1sYQ+QIsO8p4gRYmsVCoZhATahklLIEY/FuM4aXRxnQzzTZ5xQDefUho6QvrbrCUT462edDE801CKJhfPvN9UpXsp4PzHUGIRS794yicvaM3tHRfURg7NvG38zGu3olYJ34Eb8wgGjZYoI3gpf7orXEszIoAGmRa8j0ytqjvyaafQwtVa5LxTjhV9r1VzrzEt9869LT9BJ5eaDZRLRl6OlUtpzvQ5LZjFC3Vq8VoPT9dLFT/sonOu3dcirr0FhgZvGBAuhNIHg+KdUZlEpCyKF0EdZHnDeaSM7PvhoA/f1UskJqv5ETZt4VmnFmtGx5WmWRowY5LXFtY220T6qzge5XapuQGgtskNKLjbfAa++C0dBHxvWoypwz31TOQXsuM12voLXcdnLFc9tw8ALliTNqspHKO9CYa298/5w4L9fBV//8xOlAQeu+bDMClDKlOtcG21PEwVqWKiGH9mkSODvERivLba+0j9t0YRw5/guVsLF66HdoY8SRfG+7zk21uAQFznEenvY958h0+n+L55G4SV6/2FjpBOOTk/N5j8pdhF76P3GC2i5fzbZWSTmaFg1yoxajVECGYahENce4zSeL7A1klhcW/eg+STFIFytzi3qaGoCJDjLMQBwcMeMCi4GoK+FZ6N2cpFMr+JVPzrc6w7A2f+2H6+b94yCq5u8ig1+vi2Ha5tVv6ZZp//74kbGqQksvm4nXQAocbgXGpivsBoXu595TNHiWQ==",
+"salt": "vQRUMzQwY8BMDtune6wHzw==",
+"iv": "hJeYLyx8zGzggBpc",
+"ct": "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",
 "it": 200000
 }
 }
