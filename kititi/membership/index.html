@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="cache-control" content="no-cache">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈 회원권 설계</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FDF8F3;--ink:#3A2E2A;--muted:#8B7466;--line:#EEE0D4;--card:#FFFFFF;--pink:#E0618C;--deep:#8E3556;--soft:#FBEFF3;--ok:#2F7A55}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--deep:#7A2F4B;--soft:#3A2A2E;--ok:#6FD0A0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.7}
+header{background:linear-gradient(160deg,#B04E6E,#E0618C 55%,#F2A7B9);color:#fff;padding:32px 20px 26px;text-align:center}
+header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:6px 0 4px;line-height:1.3}
+header .sub{font-size:13.5px;opacity:.95}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 60px}
+.lead{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
+.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#fff;line-height:1.35}
+.card .in{padding:12px 16px 16px}
+.card ul,.card ol{padding-left:20px;margin:6px 0}.card li{margin:5px 0;font-size:14.5px}
+.upd{font-size:12px;color:var(--muted);margin:14px 0 0;text-align:right}
+.badge{display:inline-block;font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.todo{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;background:var(--soft)}
+.tbl{overflow-x:auto}
+pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.6 "Noto Sans KR",sans-serif;margin:8px 0}
+button{font:inherit;font-size:14px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.back{display:inline-block;margin-top:26px;font-size:13.5px;color:var(--pink);text-decoration:none}
+.row{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.row .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row .dd{font-family:"Gowun Dodum",sans-serif;font-size:20px;color:var(--pink);min-width:58px}
+.row .dd.late{color:#C2410C}
+.row b{font-size:16.5px}
+.row .st{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.row .nx{display:block;font-size:13.5px;margin-top:6px}
+.row .meta{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+h3.sec{font-family:"Gowun Dodum",sans-serif;font-size:20px;margin:36px 0 0}
+.src{font-size:11.5px;color:var(--muted);opacity:.75;margin-top:36px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="sub">키티티 토탈샵 준비</div><h1>오픈 회원권 설계</h1><div class="sub">지금 단계: 초안 완성, 수정 중</div></header>
+<div class="wrap">
+<div class="lead"><b>목표:</b> 1월 말까지 기존 고객 10~30명에게 회원권을 팔아 오픈 현금 만들기.</div>
+<section class="card"><h2>해야 할 일</h2><div class="in"><ol><li>네일·속눈썹·피부·왁싱·헤어 가격 정하기</li><li>세무사에게 과세 유형 물어보기</li><li>고객 명단 뽑기 (단골, 웨딩 예약, 한 번 온 손님)</li><li>웨딩 혜택과 회원권 적립을 같이 줄지 정하기</li></ol></div></section><section class="card"><h2>얻어야 할 결과</h2><div class="in"><ul><li>확정된 상품표 3종과 약관</li><li>먼저 연락할 고객 명단</li><li><b>12/14</b>부터 웨딩 고객께 안내 시작</li><li>1/31 판매 마감</li></ul></div></section><a href="./detail/" style="display:block;text-align:center;margin-top:28px;padding:14px;border-radius:14px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700">자세히 보기 →</a>
+<p class="upd">마지막 업데이트 2026-12-04 19:20</p>
+<a class="back" href="../">← 처리 목록으로</a>
+</div>
+</body></html>
