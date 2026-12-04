@@ -10,20 +10,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#FDF8F3;--ink:#3A2E2A;--muted:#8B7466;--line:#EEE0D4;--card:#FFFFFF;--pink:#E0618C;--deep:#8E3556;--soft:#FBEFF3;--ok:#2F7A55}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--deep:#7A2F4B;--soft:#3A2A2E;--ok:#6FD0A0}}
+:root{--paper:#FBEFF2;--ink:#3D1F2B;--muted:#7A5563;--line:#ECD3DB;--card:#FFFFFF;--pink:#B85C7A;--deep:#3D1F2B;--soft:#F7E3E9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1E1318;--ink:#F6E6EC;--muted:#C7A6B3;--line:#432B36;--card:#2A1B22;--pink:#E08FAB;--deep:#51293A;--soft:#35212A}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.7}
-header{background:linear-gradient(160deg,#B04E6E,#E0618C 55%,#F2A7B9);color:#fff;padding:32px 20px 26px;text-align:center}
-header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:6px 0 4px;line-height:1.3}
-header .sub{font-size:13.5px;opacity:.95}
+header{background:#3D1F2B;color:#FBEFF2;padding:34px 20px 28px;text-align:center}
+header .brand{font-family:"Gowun Dodum",sans-serif;font-size:15px;letter-spacing:.5px}header .brand i{font-style:normal;color:#E08FAB}
+header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:8px 0 4px;line-height:1.3}
+header .sub{font-size:13.5px;opacity:.9}
 .wrap{max-width:600px;margin:0 auto;padding:0 16px 60px}
-.lead{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
-.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#fff;line-height:1.35}
+.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#FBEFF2;line-height:1.35}
 .card .in{padding:12px 16px 16px}
 .card ul,.card ol{padding-left:20px;margin:6px 0}.card li{margin:5px 0;font-size:14.5px}
-.upd{font-size:12px;color:var(--muted);margin:14px 0 0;text-align:right}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.it .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.no{width:28px;height:28px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.it .hd b{font-family:"Gowun Dodum",sans-serif;font-size:18px;flex:1;min-width:0}
+.when{font-size:12px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.lb{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--deep);border-radius:6px;padding:1px 8px;margin-right:6px}
+.it p{margin:10px 0 0;font-size:14.5px}
+.it ul{margin:6px 0 0;padding-left:20px}.it li{font-size:14.5px;margin:4px 0}
+.say{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:8px}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--pink);font-size:14px;font-weight:700;padding:6px 0}
+details .dx{font-size:14px;color:var(--ink);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
+details .dx p{margin:0 0 8px}details .dx p:last-child{margin:0}
+.upd{font-size:12px;color:var(--muted);margin:16px 0 0;text-align:right}
 .badge{display:inline-block;font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .todo{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--soft)}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;background:var(--soft)}
@@ -44,21 +58,21 @@ h3.sec{font-family:"Gowun Dodum",sans-serif;font-size:20px;margin:36px 0 0}
 </style>
 </head>
 <body>
-<header><div class="sub">2027년 2월 1일 오픈까지</div><h1>키티티 토탈샵<br>처리 목록 <span id="open"></span></h1><div class="sub">정해야 할 것을 기한 순서로 모았어요</div></header>
+<header><div class="brand">kititi <i>by</i> jiyoung</div><h1>토탈샵 처리 목록<br><span id="open" style="color:#E08FAB"></span></h1><div class="sub">2027년 2월 1일 오픈까지 정해야 할 것</div></header>
 <div class="wrap">
-<div class="lead"><b>오픈 전에 정해야 할 일을 한 곳에서 보려는 페이지예요.</b><br>항목마다 남은 날짜, 지금 단계, 다음에 할 일을 한 줄로 적었어요.<br>눌러서 들어가면 자세한 내용과 빈칸이 있어요. 내용이 바뀌면 <span class="badge" style="margin:0">UP</span> 표시와 날짜·시간이 붙어요(이틀 동안 표시).</div>
+<div class="lead"><b>오픈 전에 정해야 할 일을 기한이 빠른 순서로 모았어요.</b><br>항목을 누르면 해야 할 일이 순서대로 나와요. 일마다 왜 하는지, 무엇을 묻는지, 끝나면 무엇을 얻는지 적혀 있어요. 내용이 바뀌면 <span class="badge" style="margin:0">UP</span> 표시와 날짜·시간이 붙어요.</div>
 <h3 class="sec">결정해야 할 것</h3>
-<a class="row" href="./settlement/"><span class="top"><span class="dd" data-due="2026-12-07">D-</span><b>① 합의금 잔액 받기</b><span class="st">사실 확인 전</span></span><span class="nx">다음: 조사관에게 전화해 죄명·사건 단계·서류 접수 여부 확인</span><span class="meta">기한 12/07 · 업데이트 <span data-upd="2026-12-04 19:20">2026-12-04 19:20</span></span></a><a class="row" href="./membership/"><span class="top"><span class="dd" data-due="2026-12-13">D-</span><b>② 오픈 회원권 설계</b><span class="st">초안 완성 · 수정 중</span></span><span class="nx">다음: 가격표·과세 유형 확정, 웨딩 혜택 겹침 정리</span><span class="meta">기한 12/13 · 업데이트 <span data-upd="2026-12-04 19:20">2026-12-04 19:20</span></span></a><a class="row" href="./hiring/"><span class="top"><span class="dd" data-due="2026-12-11">D-</span><b>③ 직원 고용</b><span class="st">공고 게시 중</span></span><span class="nx">다음: 공고 수정: 근무 요일, 헤어 비율, 예상 월수입, 마감일</span><span class="meta">기한 12/11 · 업데이트 <span data-upd="2026-12-04 19:20">2026-12-04 19:20</span></span></a><a class="row" href="./interior/"><span class="top"><span class="dd" data-due="2026-12-20">D-</span><b>④ 인테리어 업체 결정</b><span class="st">시작 전</span></span><span class="nx">다음: 예산 상한 정하고 업체 3곳 견적 받기 (마감일은 제안)</span><span class="meta">기한 12/20 · 업데이트 <span data-upd="2026-12-04 19:20">2026-12-04 19:20</span></span></a>
+<a class="row" href="./settlement/"><span class="top"><span class="dd" data-due="2026-12-07">D-</span><b>① 합의금 잔액 받기</b><span class="st">사실 확인 전</span></span><span class="nx">다음: 조사관에게 전화해서 5가지 묻기</span><span class="meta">기한 12/07 · 업데이트 <span data-upd="2026-12-04 19:15">2026-12-04 19:15</span></span></a><a class="row" href="./hiring/"><span class="top"><span class="dd" data-due="2026-12-09">D-</span><b>③ 직원 고용</b><span class="st">공고 게시 중</span></span><span class="nx">다음: 근무 요일, 헤어 비율, 마감일 정하기</span><span class="meta">기한 12/09 · 업데이트 <span data-upd="2026-12-04 19:15">2026-12-04 19:15</span></span></a><a class="row" href="./interior/"><span class="top"><span class="dd" data-due="2026-12-09">D-</span><b>④ 인테리어 업체 결정</b><span class="st">시작 전</span></span><span class="nx">다음: 예산 상한 정하기</span><span class="meta">기한 12/09 · 업데이트 <span data-upd="2026-12-04 19:15">2026-12-04 19:15</span></span></a><a class="row" href="./membership/"><span class="top"><span class="dd" data-due="2026-12-13">D-</span><b>② 오픈 회원권 설계</b><span class="st">초안 완성 · 수정 중</span></span><span class="nx">다음: 가격, 세무, 고객 명단, 웨딩 혜택 정하기</span><span class="meta">기한 12/13 · 업데이트 <span data-upd="2026-12-04 19:15">2026-12-04 19:15</span></span></a>
 <h3 class="sec">함께 보는 자료</h3>
-<a class="row" href="./week/"><span class="top"><b>이번 주에 정할 것</b></span><span class="nx">확인할 5가지와 골라야 할 2가지</span><span class="meta">업데이트 <span data-upd="2026-12-04 18:51">2026-12-04 18:51</span></span></a><a class="row" href="./share/"><span class="top"><b>원장님 → 루크 공유</b></span><span class="nx">Claude로 만든 내용을 루크에게 보내는 방법</span><span class="meta">업데이트 <span data-upd="2026-12-04 19:20">2026-12-04 19:20</span></span></a>
-<p class="upd">마지막 업데이트 2026-12-04 19:20</p>
+<a class="row" href="./week/"><span class="top"><b>이번 주에 정할 것</b></span><span class="nx">확인할 5가지와 골라야 할 2가지</span><span class="meta">업데이트 <span data-upd="2026-12-04 18:51">2026-12-04 18:51</span></span></a><a class="row" href="./share/"><span class="top"><b>원장님 → 루크 공유</b></span><span class="nx">Claude로 만든 내용을 루크에게 보내는 방법</span><span class="meta">업데이트 <span data-upd="2026-12-04 19:15">2026-12-04 19:15</span></span></a>
+<p class="upd">마지막 업데이트 2026-12-04 19:15</p>
 <a class="back" href="../">← 앨범으로 돌아가기</a>
 </div>
 <script>
 (function(){var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 function dd(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return Math.round((d-t0)/864e5)}
 document.querySelectorAll('[data-due]').forEach(function(e){var n=dd(e.dataset.due);e.textContent=n>0?'D-'+n:(n===0?'D-DAY':'D+'+(-n));if(n<0)e.classList.add('late')});
-var o=document.getElementById('open');if(o){var n=dd('2027-02-01');o.textContent=n>0?'D-'+n:(n===0?'D-DAY':'오픈 '+(-n)+'일째')}
+var o=document.getElementById('open');if(o){var n=dd('2027-02-01');o.textContent=n>0?'D-'+n:(n===0?'D-DAY':'')}
 document.querySelectorAll('[data-upd]').forEach(function(e){var s=e.dataset.upd.replace(' ','T')+':00+09:00';if(now-new Date(s)<48*36e5){var b=document.createElement('span');b.className='badge';b.textContent='UP';e.after(b)}});
 })();
 </script></body></html>

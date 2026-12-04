@@ -10,20 +10,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#FDF8F3;--ink:#3A2E2A;--muted:#8B7466;--line:#EEE0D4;--card:#FFFFFF;--pink:#E0618C;--deep:#8E3556;--soft:#FBEFF3;--ok:#2F7A55}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--deep:#7A2F4B;--soft:#3A2A2E;--ok:#6FD0A0}}
+:root{--paper:#FBEFF2;--ink:#3D1F2B;--muted:#7A5563;--line:#ECD3DB;--card:#FFFFFF;--pink:#B85C7A;--deep:#3D1F2B;--soft:#F7E3E9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1E1318;--ink:#F6E6EC;--muted:#C7A6B3;--line:#432B36;--card:#2A1B22;--pink:#E08FAB;--deep:#51293A;--soft:#35212A}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.7}
-header{background:linear-gradient(160deg,#B04E6E,#E0618C 55%,#F2A7B9);color:#fff;padding:32px 20px 26px;text-align:center}
-header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:6px 0 4px;line-height:1.3}
-header .sub{font-size:13.5px;opacity:.95}
+header{background:#3D1F2B;color:#FBEFF2;padding:34px 20px 28px;text-align:center}
+header .brand{font-family:"Gowun Dodum",sans-serif;font-size:15px;letter-spacing:.5px}header .brand i{font-style:normal;color:#E08FAB}
+header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:8px 0 4px;line-height:1.3}
+header .sub{font-size:13.5px;opacity:.9}
 .wrap{max-width:600px;margin:0 auto;padding:0 16px 60px}
-.lead{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
-.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#fff;line-height:1.35}
+.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#FBEFF2;line-height:1.35}
 .card .in{padding:12px 16px 16px}
 .card ul,.card ol{padding-left:20px;margin:6px 0}.card li{margin:5px 0;font-size:14.5px}
-.upd{font-size:12px;color:var(--muted);margin:14px 0 0;text-align:right}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.it .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.no{width:28px;height:28px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.it .hd b{font-family:"Gowun Dodum",sans-serif;font-size:18px;flex:1;min-width:0}
+.when{font-size:12px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.lb{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--deep);border-radius:6px;padding:1px 8px;margin-right:6px}
+.it p{margin:10px 0 0;font-size:14.5px}
+.it ul{margin:6px 0 0;padding-left:20px}.it li{font-size:14.5px;margin:4px 0}
+.say{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:8px}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--pink);font-size:14px;font-weight:700;padding:6px 0}
+details .dx{font-size:14px;color:var(--ink);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
+details .dx p{margin:0 0 8px}details .dx p:last-child{margin:0}
+.upd{font-size:12px;color:var(--muted);margin:16px 0 0;text-align:right}
 .badge{display:inline-block;font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .todo{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--soft)}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;background:var(--soft)}
@@ -44,11 +58,11 @@ h3.sec{font-family:"Gowun Dodum",sans-serif;font-size:20px;margin:36px 0 0}
 </style>
 </head>
 <body>
-<header><div class="sub">키티티 토탈샵 준비</div><h1>직원 고용</h1><div class="sub">지금 단계: 공고 게시 중</div></header>
+<header><div class="brand">kititi <i>by</i> jiyoung</div><h1>직원 고용</h1><div class="sub">지금 단계: 공고 게시 중</div></header>
 <div class="wrap">
-<div class="lead"><b>목표:</b> 1월 말 전에 오픈 멤버 전원 확정. 지금은 지원 1명(매니저), 확정 0명이에요.</div>
-<section class="card"><h2>해야 할 일</h2><div class="in"><ol><li>주 며칠, 하루 몇 시간 근무인지 정하기</li><li>헤어 프리랜서 비율 범위 정하기</li><li>지원 마감일과 면접 날짜 정하기</li><li>매니저 지원자 면접 보기</li></ol></div></section><section class="card"><h2>얻어야 할 결과</h2><div class="in"><ul><li>수정한 공고를 <b>12/11</b>까지 다시 올린다</li><li>파트마다 지원자가 생긴다</li><li>1월 말 전에 6명 확정, 오픈 전 손발 맞추기</li></ul></div></section><a href="./detail/" style="display:block;text-align:center;margin-top:28px;padding:14px;border-radius:14px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700">자세히 보기 →</a>
-<p class="upd">마지막 업데이트 2026-12-04 19:20</p>
+<div class="lead"><b>목표는 1월 말 전에 오픈 멤버 6명을 모두 정하는 거예요.</b><br>지금은 지원 1명(매니저), 확정 0명이에요. 원장님이 아래 1~3번을 정해 주시면 공고를 고쳐서 다시 올릴 수 있어요.</div>
+<div class="it"><div class="hd"><span class="no">1</span><b>근무 요일과 시간 정하기</b><span class="when">12/9까지</span></div><p><span class="lb">왜</span>지원자가 가장 먼저 보는 게 "주 며칠 일하나"예요. 지금 공고에는 없어요. 최저임금에 맞는지도 이게 있어야 계산돼요.</p><p><span class="lb">이렇게</span></p><ul><li>파트별로 주 며칠 근무인지</li><li>쉬는 요일을 고정할지, 돌아가며 쉴지</li><li>새벽 얼리스타트 때 수당을 얼마 줄지</li><li>수습 기간을 둘지, 둔다면 몇 달인지</li></ul><p><span class="lb">끝나면</span>공고에 "주 ○일, ○요일 휴무"라고 적을 수 있다.</p><details><summary>자세히</summary><div class="dx"><p>2027년 최저임금은 주 40시간 기준 월 2,236,300원이에요. 공고의 근무시간(8시~16시, 휴게 1시간)은 하루 7시간이라, 주 5일이면 신입 기본급 200만 원으로도 맞출 수 있어요. 주 6일이면 모자라요. <b>노무사 확인이 필요해요.</b></p><p>새벽 근무와 저녁 연장은 수당이 따로 붙을 수 있어요.</p></div></details></div><div class="it"><div class="hd"><span class="no">2</span><b>헤어 프리랜서 비율 범위 정하기</b><span class="when">12/9까지</span></div><p><span class="lb">왜</span>헤어 디자이너는 비율을 보고 움직여요. "면접 시 협의"라고만 적혀 있으면 연락조차 잘 안 와요.</p><p><span class="lb">이렇게</span></p><ul><li>매출의 몇 %를 디자이너가 가져가는지 범위로 정하기 (예: ○○~○○%)</li><li>약제·재료비를 누가 내는지</li><li>회원권으로 결제한 시술은 어떻게 정산할지</li></ul><p><span class="lb">끝나면</span>공고에 "매출의 ○○~○○%"라고 적을 수 있다.</p><details><summary>자세히</summary><div class="dx"><p>회원권 시술을 정가 기준으로 정산하면 샵이 받은 돈보다 많이 주게 돼요. "회원권 시술은 실제 받은 금액 기준으로 정산"이라고 계약서에 넣어야 해요.</p><p>프리랜서라도 출퇴근 시간을 정해 주고 지시를 하면 직원으로 볼 수 있어요. 계약서를 쓸 때 노무사 확인이 필요해요.</p></div></details></div><div class="it"><div class="hd"><span class="no">3</span><b>지원 마감일과 면접 날짜 정하기</b><span class="when">12/9까지</span></div><p><span class="lb">왜</span>마감일이 없으면 지원을 미뤄요. 날짜가 있어야 "지금 넣어야겠다"는 마음이 생겨요.</p><p><span class="lb">이렇게</span></p><ul><li>서류 마감일 (예: 12/27)</li><li>실기 면접을 볼 수 있는 날 2~3일</li><li>입사 날짜와 오픈 전 교육 기간</li></ul><p><span class="lb">끝나면</span>공고에 날짜 3개가 들어간다.</p><details><summary>자세히</summary><div class="dx"><p>1월 말 프리오픈이라 늦어도 1월 둘째 주에는 전원이 정해져야 손발을 맞출 시간이 있어요.</p></div></details></div><div class="it"><div class="hd"><span class="no">4</span><b>매니저 지원자 면접 보기</b><span class="when">12월 안</span></div><p><span class="lb">왜</span>지금 온 지원자는 이분뿐이에요. 매니저가 예약과 문의를 잡아 줘야 원장님이 시술에 집중할 수 있어요.</p><p><span class="lb">이렇게</span></p><p style="margin-top:6px">물어볼 것</p><ul><li>네이버 예약과 톡톡을 직접 운영해 본 적이 있나요?</li><li>인스타그램이나 블로그 글을 올려 본 적이 있나요? 볼 수 있을까요?</li><li>화난 손님을 응대했던 경험을 말해 주세요.</li><li>하루 매출 마감이나 직원 정산 자료를 만들어 본 적이 있나요?</li><li>어떤 샵 관리 프로그램을 써 봤나요?</li><li>언제부터 일할 수 있나요?</li></ul><p><span class="lb">끝나면</span>채용할지 말지 정한다.</p><details><summary>자세히</summary><div class="dx"><p>가능하면 그 자리에서 네이버 예약 화면을 보여 주고 "이 예약을 옮겨 보세요"처럼 직접 해 보게 하면 실력이 바로 보여요.</p></div></details></div><div class="it"><div class="hd"><span class="no">5</span><b>공고 고쳐서 다시 올리기</b><span class="when">12/11까지</span></div><p><span class="lb">왜</span>첫 24시간에 약 50명이 봤고 지원은 1명이었어요. 기술직은 "여기서 한 달에 얼마 버는지"가 안 보이면 지원하지 않아요.</p><p><span class="lb">이렇게</span></p><ul><li>첫 장에 파트별 예상 월수입 예시 넣기</li><li>1~3번에서 정한 것 넣기</li><li>인스타 한 곳만이 아니라 파트별로 사람이 모이는 곳에 올리기</li></ul><p><span class="lb">끝나면</span>파트마다 지원자가 생긴다.</p><details><summary>자세히</summary><div class="dx"><p>수정 공고 문구와 파트별 모집 채널은 따로 조사 중이에요. 나오면 이 페이지에 올릴게요.</p></div></details></div><section class="card"><h2>모집 현황</h2><div class="in"><div class="tbl"><table><tr><th>파트</th><th>인원</th><th>지원</th><th>확정</th></tr><tr><td>메이크업 &amp; 헤어스타일링</td><td>1</td><td>0</td><td>0</td></tr><tr><td>네일 &amp; 속눈썹</td><td>1</td><td>0</td><td>0</td></tr><tr><td>에스테틱 &amp; 왁싱</td><td>1</td><td>0</td><td>0</td></tr><tr><td>헤어 (프리랜서)</td><td>2</td><td>0</td><td>0</td></tr><tr><td>매니저</td><td>1</td><td>1</td><td>0</td></tr></table></div></div></section>
+<p class="upd">마지막 업데이트 2026-12-04 19:15</p>
 <a class="back" href="../">← 처리 목록으로</a>
-</div>
-</body></html>
+<p class="src">2027년 최저임금: 고용노동부 고시(시간급 10,700원, 월 환산 2,236,300원).</p></div>
+<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='복사됨'},function(){b.textContent='길게 눌러 직접 복사하세요'});setTimeout(function(){b.textContent='문구 복사'},2000)})})</script></body></html>

@@ -10,20 +10,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#FDF8F3;--ink:#3A2E2A;--muted:#8B7466;--line:#EEE0D4;--card:#FFFFFF;--pink:#E0618C;--deep:#8E3556;--soft:#FBEFF3;--ok:#2F7A55}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#221B18;--ink:#F3E9E2;--muted:#BFA698;--line:#3D322C;--card:#2E2521;--pink:#F08CAD;--deep:#7A2F4B;--soft:#3A2A2E;--ok:#6FD0A0}}
+:root{--paper:#FBEFF2;--ink:#3D1F2B;--muted:#7A5563;--line:#ECD3DB;--card:#FFFFFF;--pink:#B85C7A;--deep:#3D1F2B;--soft:#F7E3E9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1E1318;--ink:#F6E6EC;--muted:#C7A6B3;--line:#432B36;--card:#2A1B22;--pink:#E08FAB;--deep:#51293A;--soft:#35212A}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.7}
-header{background:linear-gradient(160deg,#B04E6E,#E0618C 55%,#F2A7B9);color:#fff;padding:32px 20px 26px;text-align:center}
-header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:6px 0 4px;line-height:1.3}
-header .sub{font-size:13.5px;opacity:.95}
+header{background:#3D1F2B;color:#FBEFF2;padding:34px 20px 28px;text-align:center}
+header .brand{font-family:"Gowun Dodum",sans-serif;font-size:15px;letter-spacing:.5px}header .brand i{font-style:normal;color:#E08FAB}
+header h1{font-family:"Gowun Dodum",sans-serif;font-size:27px;margin:8px 0 4px;line-height:1.3}
+header .sub{font-size:13.5px;opacity:.9}
 .wrap{max-width:600px;margin:0 auto;padding:0 16px 60px}
-.lead{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:24px 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
-.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#fff;line-height:1.35}
+.card h2{font-family:"Gowun Dodum",sans-serif;font-size:19px;margin:0;padding:13px 16px;background:var(--deep);color:#FBEFF2;line-height:1.35}
 .card .in{padding:12px 16px 16px}
 .card ul,.card ol{padding-left:20px;margin:6px 0}.card li{margin:5px 0;font-size:14.5px}
-.upd{font-size:12px;color:var(--muted);margin:14px 0 0;text-align:right}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.it .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.no{width:28px;height:28px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.it .hd b{font-family:"Gowun Dodum",sans-serif;font-size:18px;flex:1;min-width:0}
+.when{font-size:12px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.lb{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--deep);border-radius:6px;padding:1px 8px;margin-right:6px}
+.it p{margin:10px 0 0;font-size:14.5px}
+.it ul{margin:6px 0 0;padding-left:20px}.it li{font-size:14.5px;margin:4px 0}
+.say{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:8px}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--pink);font-size:14px;font-weight:700;padding:6px 0}
+details .dx{font-size:14px;color:var(--ink);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
+details .dx p{margin:0 0 8px}details .dx p:last-child{margin:0}
+.upd{font-size:12px;color:var(--muted);margin:16px 0 0;text-align:right}
 .badge{display:inline-block;font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .todo{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--soft)}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;background:var(--soft)}
@@ -44,11 +58,11 @@ h3.sec{font-family:"Gowun Dodum",sans-serif;font-size:20px;margin:36px 0 0}
 </style>
 </head>
 <body>
-<header><div class="sub">키티티 토탈샵 준비</div><h1>오픈 회원권 설계</h1><div class="sub">지금 단계: 초안 완성, 수정 중</div></header>
+<header><div class="brand">kititi <i>by</i> jiyoung</div><h1>오픈 회원권 설계</h1><div class="sub">지금 단계: 초안 완성, 수정 중</div></header>
 <div class="wrap">
-<div class="lead"><b>목표:</b> 1월 말까지 기존 고객 10~30명에게 회원권을 팔아 오픈 현금 만들기.</div>
-<section class="card"><h2>해야 할 일</h2><div class="in"><ol><li>네일·속눈썹·피부·왁싱·헤어 가격 정하기</li><li>세무사에게 과세 유형 물어보기</li><li>고객 명단 뽑기 (단골, 웨딩 예약, 한 번 온 손님)</li><li>웨딩 혜택과 회원권 적립을 같이 줄지 정하기</li></ol></div></section><section class="card"><h2>얻어야 할 결과</h2><div class="in"><ul><li>확정된 상품표 3종과 약관</li><li>먼저 연락할 고객 명단</li><li><b>12/14</b>부터 웨딩 고객께 안내 시작</li><li>1/31 판매 마감</li></ul></div></section><a href="./detail/" style="display:block;text-align:center;margin-top:28px;padding:14px;border-radius:14px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700">자세히 보기 →</a>
-<p class="upd">마지막 업데이트 2026-12-04 19:20</p>
+<div class="lead"><b>목표는 1월 말까지 기존 고객 10~30명에게 회원권을 팔아 오픈 현금을 만드는 거예요.</b><br>상품 초안은 나왔어요. 원장님이 아래 5가지를 정해 주시면 12월 14일부터 웨딩 고객께 먼저 안내할 수 있어요.</div>
+<div class="it"><div class="hd"><span class="no">1</span><b>3층과 헤어 가격 정하기</b><span class="when">12/13까지</span></div><p><span class="lb">왜</span>회원권은 시술 가격만큼 금액이 빠지는 구조예요. 가격이 없으면 상품을 만들 수 없어요.</p><p><span class="lb">이렇게</span></p><ul><li>네일: 젤 원컬러, 아트, 웨딩 네일</li><li>속눈썹: 펌, 연장</li><li>에스테틱: 기본 관리, 웨딩 관리</li><li>왁싱: 부위별</li><li>헤어: 커트, 뿌리염색, 전체염색, 펌, 클리닉</li></ul><p><span class="lb">끝나면</span>시술별 가격표 한 장이 생긴다. 확정이 어려우면 "이 정도" 수준만 정해도 된다.</p><details><summary>자세히</summary><div class="dx"><p><b>초안 제안가</b>(동네 시세보다 20~40% 높게 잡은 값): 젤 원컬러 5.5만, 아트 7.5만, 속눈썹펌 6만, 연장 8만, 경락 페이셜 12만, 웨딩 관리 15만, 커트 5만, 뿌리염색 9만, 펌 30만부터.</p><p><b>주의:</b> 높은 가격은 원장님 실력에서 나오는 거예요. 새로 오는 네일·피부 선생님은 실력이 확인되기 전이라, 처음엔 조금 낮게 시작하고 3~6개월 뒤에 올리는 방법도 있어요.</p></div></details></div><div class="it"><div class="hd"><span class="no">2</span><b>세무사에게 전화해서 4가지 묻기</b><span class="when">12/13까지</span></div><p><span class="lb">왜</span>미리 받은 회원권 돈에도 부가세가 붙어요. 지금 과세 유형에 따라 떼어 둘 돈과 내는 날짜가 달라져요.</p><p><span class="lb">이렇게</span></p><div class="say">"1월에 선불 회원권을 팔려고 하는데 세금 처리를 확인하고 싶어요."</div><ul><li>지금 간이과세인가요, 일반과세인가요? 확장하면 언제 바뀌나요?</li><li>12월에 받은 회원권 돈은 언제 매출로 신고하나요?</li><li>회원권 결제액에서 부가세로 얼마를 떼어 둬야 하나요?</li><li>추가로 얹어 주는 적립분은 매출인가요?</li></ul><p><span class="lb">끝나면</span>떼어 둘 부가세 금액과 신고 날짜를 안다.</p><details><summary>자세히</summary><div class="dx"><p>일반과세라면 결제액의 약 11분의 1이 부가세예요. 이 돈은 처음부터 따로 떼어 두고 쓰지 않아요.</p><p>현금으로 10만 원 이상 받으면 현금영수증을 꼭 발급해야 해요.</p></div></details></div><div class="it"><div class="hd"><span class="no">3</span><b>먼저 연락할 고객 명단 뽑기</b><span class="when">12/13까지</span></div><p><span class="lb">왜</span>누구에게 먼저 권하느냐가 결과를 가장 크게 바꿔요. 한 번 오고 끝난 손님보다 단골과 웨딩 고객이 훨씬 잘 사요.</p><p><span class="lb">이렇게</span></p><ul><li>네이버 예약 관리에서 예약 내역을 엑셀로 내려받기 (안 되면 화면 캡처)</li><li>세 묶음으로 나누기: ① 2027년 예식 예약 고객 ② 두 번 이상 온 고객 ③ 한 번 온 고객</li><li>묶음마다 몇 명인지 세기</li></ul><p><span class="lb">끝나면</span>세 묶음의 인원 수와 명단이 생긴다. 이 숫자로 목표 인원을 다시 잡는다.</p><details><summary>자세히</summary><div class="dx"><p><b>점수 기준:</b> 2027년 예식 확정 +5, 혼주·돌잔치 이력 +3, 최근 1년 3회 이상 +3, 2회 +2, 리뷰 남김 +1~2, 소개로 왔거나 소개해 줌 +2, 최근 6개월 방문 +1.</p><p>8점 이상부터 원장님이 직접 1:1로 연락해요.</p><p><b>확인 필요:</b> 예전 손님에게 안내 문자를 보낼 때 광고 문자 규정(수신 동의, 광고 표시)을 지켜야 해요.</p></div></details></div><div class="it"><div class="hd"><span class="no">4</span><b>웨딩 혜택과 회원권을 같이 줄지 정하기</b><span class="when">12/13까지</span></div><p><span class="lb">왜</span>메뉴판에 이미 웨딩 고객 혜택(혼주 30% 할인 등)이 있어요. 여기에 회원권 적립까지 얹으면 두 번 깎아 주는 셈이라 남는 게 크게 줄어요.</p><p><span class="lb">이렇게</span></p><ul><li>① 회원권으로 결제할 때는 정가로만 차감 (혜택과 같이 못 씀)</li><li>② 혜택 가격으로 차감하되 적립을 낮춤</li><li>③ 기존 웨딩 혜택을 회원권 고객 전용으로 바꿈</li></ul><p><span class="lb">끝나면</span>세 가지 중 하나를 고른다. 고르면 웨딩 회원권 가격이 확정된다.</p><details><summary>자세히</summary><div class="dx"><p>메뉴판에 "모든 할인 혜택은 중복 적용되지 않습니다"라고 적혀 있어서 ①이 지금 규칙과 가장 잘 맞아요.</p><p>초안의 웨딩 계산은 예전 가격(본식 40만·촬영 30만) 기준이라, 지금 메뉴판(본식 50만·촬영 40만)으로 다시 계산하는 중이에요.</p></div></details></div><div class="it"><div class="hd"><span class="no">5</span><b>회원권 전용 통장 만들기</b><span class="when">12/13까지</span></div><p><span class="lb">왜</span>회원권 돈은 번 돈이 아니라 앞으로 해 드릴 시술이에요. 다른 돈과 섞이면 다 써 버리기 쉬워요.</p><p><span class="lb">이렇게</span></p><ul><li>통장을 하나 새로 만들기</li><li>회원권 결제는 이 통장으로만 받기</li><li>부가세 몫을 먼저 떼고, 남은 돈의 절반 이상은 2~4월 운영비로 남겨 두기</li></ul><p><span class="lb">끝나면</span>회원권 돈이 얼마 들어왔고 얼마 남았는지 한눈에 보인다.</p><details><summary>자세히</summary><div class="dx"><p>손님이 중간에 그만두면 남은 원금을 돌려줘야 해요. 그래서 인테리어에 전부 쓰면 3~4월이 가장 위험해져요.</p></div></details></div><section class="card"><h2>상품 초안 (확정 전)</h2><div class="in"><div class="tbl"><table><tr><th>상품</th><th>결제 → 적립</th><th>누구에게</th></tr><tr><td><b>글로우 루틴 100</b></td><td>100만 → 110만</td><td>면접·촬영·하객 손님</td></tr><tr><td><b>오픈 멤버 200</b></td><td>200만 → 230만</td><td>두 번 이상 온 단골</td></tr><tr><td><b>웨딩 패밀리 300</b></td><td>300만 → 360만</td><td>예식 신부와 가족 최대 6명</td></tr><tr><td>웨딩 패밀리 라이트 200</td><td>200만 → 230만</td><td>스몰웨딩, 가족 4명</td></tr></table></div></div></section><section class="card"><h2>일정</h2><div class="in"><div class="tbl"><table><tr><th>언제</th><th>할 일</th></tr><tr><td>12/7~12/13</td><td>위 5가지 정하기, 약관 확정</td></tr><tr><td>12/14~12/20</td><td>웨딩 예약 고객께 1:1 안내</td></tr><tr><td>12/21~12/27</td><td>단골께 안내</td></tr><tr><td>1/4~1/10</td><td>한 번 오신 손님께 안내</td></tr><tr><td>1/31</td><td>판매 마감</td></tr></table></div></div></section>
+<p class="upd">마지막 업데이트 2026-12-04 19:15</p>
 <a class="back" href="../">← 처리 목록으로</a>
-</div>
-</body></html>
+<p class="src">상품과 일정은 2026-12-04 설계 초안 기준이며 확정 전이에요. 세무·약관은 세무사와 전문가 확인 뒤에 확정해요.</p></div>
+<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='복사됨'},function(){b.textContent='길게 눌러 직접 복사하세요'});setTimeout(function(){b.textContent='문구 복사'},2000)})})</script></body></html>
